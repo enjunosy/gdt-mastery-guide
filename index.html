@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GD&amp;T Mastery Guide — ASME Y14.5-2018 (R2024)</title>
+  <meta name="description" content="Personal interactive study guide for ASME Y14.5-2018 (R2024) Geometric Dimensioning and Tolerancing." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">GD&amp;T</div>
+        <div>
+          <div class="brand-title">GD&amp;T Mastery Guide</div>
+          <div class="brand-sub">ASME Y14.5-2018 (R2024) • Self-Paced Study Hub</div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <div class="progress-pill" title="Overall roadmap completion">
+          <span id="topProgressText">0%</span>
+          <div class="progress-mini">
+            <div class="progress-mini-fill" id="topProgressBar"></div>
+          </div>
+        </div>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <nav class="sidebar" id="sidebar" aria-label="Main sections">
+      <button class="nav-btn active" data-view="roadmap">🗺️ Study Roadmap</button>
+      <button class="nav-btn" data-view="symbols">📐 12 Symbols &amp; Modifiers</button>
+      <button class="nav-btn" data-view="fcf">🧱 FCF Builder</button>
+      <button class="nav-btn" data-view="calculators">🧮 Calculators</button>
+      <button class="nav-btn" data-view="glossary">📖 Glossary</button>
+      <button class="nav-btn" data-view="quiz">✅ Practice Quiz</button>
+
+      <div class="sidebar-footer">
+        <div>Progress is saved automatically in this browser.</div>
+        <button class="btn-ghost" id="resetProgressBtn">Reset progress</button>
+      </div>
+    </nav>
+
+    <main class="main">
+      <!-- ROADMAP VIEW -->
+      <section class="view active" id="view-roadmap">
+        <div class="hero-card">
+          <h1>ASME Y14.5-2018 (R2024) Mastery Roadmap</h1>
+          <p>
+            Click any lesson title below to open its full study notes, key rules, and takeaways — or use the checkbox on the left to track your progress as you learn.
+          </p>
+          <div class="stats-row">
+            <div class="stat-box">
+              <div class="stat-val" id="statCompleted">0 / 16</div>
+              <div class="stat-label">Lessons Completed</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val">4 Phases</div>
+              <div class="stat-label">12-Week Plan</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val">12 Symbols</div>
+              <div class="stat-label">Y14.5-2018 Active Set</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="statQuizBest">—</div>
+              <div class="stat-label">Best Quiz Score</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="roadmapContainer" style="display:flex;flex-direction:column;gap:1rem;"></div>
+      </section>
+
+      <!-- SYMBOLS VIEW -->
+      <section class="view" id="view-symbols">
+        <div class="section-header">
+          <div>
+            <h2>12 Geometric Characteristic Symbols &amp; Modifiers</h2>
+            <p>ASME Y14.5-2018 removed Concentricity and Symmetry, leaving 12 active tolerance symbols across 5 categories.</p>
+          </div>
+        </div>
+
+        <div class="filter-row" id="symbolFilters">
+          <button class="pill-btn active" data-cat="all">All (12)</button>
+          <button class="pill-btn" data-cat="Form">Form</button>
+          <button class="pill-btn" data-cat="Orientation">Orientation</button>
+          <button class="pill-btn" data-cat="Location">Location</button>
+          <button class="pill-btn" data-cat="Profile">Profile</button>
+          <button class="pill-btn" data-cat="Runout">Runout</button>
+        </div>
+
+        <div class="grid-2" id="symbolsGrid"></div>
+
+        <div class="section-header" style="margin-top:0.5rem;">
+          <div>
+            <h2>Common Modifiers &amp; Control Symbols</h2>
+            <p>Frequently seen inside Feature Control Frames and dimensions.</p>
+          </div>
+        </div>
+        <div class="grid-3" id="modifiersGrid"></div>
+      </section>
+
+      <!-- FCF BUILDER VIEW -->
+      <section class="view" id="view-fcf">
+        <div class="section-header">
+          <div>
+            <h2>Feature Control Frame (FCF) Builder</h2>
+            <p>Assemble a feature control frame and read a plain-English interpretation.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="fcf-stage">
+            <div class="fcf-frame" id="fcfPreview"></div>
+            <div id="fcfReading" style="text-align:center;max-width:65ch;font-size:0.95rem;color:var(--text);"></div>
+          </div>
+
+          <div class="form-grid" style="margin-top:0.5rem;">
+            <div class="field">
+              <label for="fcfSym">Geometric Characteristic</label>
+              <select id="fcfSym"></select>
+            </div>
+            <div class="field">
+              <label for="fcfZone">Tolerance Zone Shape</label>
+              <select id="fcfZone">
+                <option value="">None (linear / two parallel planes)</option>
+                <option value="⌀" selected>⌀ (Cylindrical / diametral)</option>
+                <option value="S⌀">S⌀ (Spherical)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fcfTol">Tolerance Value</label>
+              <input id="fcfTol" type="text" value="0.25" />
+            </div>
+            <div class="field">
+              <label for="fcfMod">Tolerance Material Modifier</label>
+              <select id="fcfMod">
+                <option value="">None (RFS default)</option>
+                <option value="M" selected>Ⓜ MMC (Maximum Material Condition)</option>
+                <option value="L">Ⓛ LMC (Least Material Condition)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fcfExtra">Extra Modifier (Optional)</label>
+              <select id="fcfExtra">
+                <option value="">None</option>
+                <option value="P">℗ Projected Tolerance Zone</option>
+                <option value="T">Ⓣ Tangent Plane</option>
+                <option value="F">Ⓕ Free State</option>
+                <option value="U">Ⓤ Unequally Disposed Profile</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fcfPrimary">Primary Datum</label>
+              <select id="fcfPrimary">
+                <option value="">None (Form)</option>
+                <option value="A" selected>A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fcfPrimaryMod">Primary Datum Modifier</label>
+              <select id="fcfPrimaryMod">
+                <option value="" selected>None (RMB)</option>
+                <option value="M">Ⓜ MMB</option>
+                <option value="L">Ⓛ LMB</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fcfSecondary">Secondary Datum</label>
+              <select id="fcfSecondary">
+                <option value="">None</option>
+                <option value="A">A</option>
+                <option value="B" selected>B</option>
+                <option value="C">C</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fcfTertiary">Tertiary Datum</label>
+              <select id="fcfTertiary">
+                <option value="">None</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C" selected>C</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="callout callout-blue" id="fcfNote" style="margin-top:0.5rem;"></div>
+        </div>
+      </section>
+
+      <!-- CALCULATORS VIEW -->
+      <section class="view" id="view-calculators">
+        <div class="section-header">
+          <div>
+            <h2>GD&amp;T Engineering Calculators</h2>
+            <p>Quickly compute Virtual Condition, Bonus Tolerance, and Fastener Positional Tolerance (ASME Y14.5 Appendix B).</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="badge">Rule #2 &amp; Boundaries</span>
+            <h3>Virtual Condition &amp; Bonus Tolerance</h3>
+            <div class="field">
+              <label for="vcType">Feature Type</label>
+              <select id="vcType">
+                <option value="internal">Internal Feature of Size (Hole / Slot)</option>
+                <option value="external">External Feature of Size (Pin / Shaft)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="vcMod">Material Condition Modifier</label>
+              <select id="vcMod">
+                <option value="MMC">MMC (Ⓜ)</option>
+                <option value="LMC">LMC (Ⓛ)</option>
+              </select>
+            </div>
+            <div class="form-grid" style="grid-template-columns:1fr 1fr;">
+              <div class="field">
+                <label for="vcMin">Min Size Limit</label>
+                <input id="vcMin" type="number" step="0.01" value="9.80" />
+              </div>
+              <div class="field">
+                <label for="vcMax">Max Size Limit</label>
+                <input id="vcMax" type="number" step="0.01" value="10.20" />
+              </div>
+              <div class="field">
+                <label for="vcGeo">Geometric Tolerance</label>
+                <input id="vcGeo" type="number" step="0.01" value="0.25" />
+              </div>
+              <div class="field">
+                <label for="vcActual">Actual Mating Size</label>
+                <input id="vcActual" type="number" step="0.01" value="10.05" />
+              </div>
+            </div>
+            <div class="result-box" id="vcResult"></div>
+          </div>
+
+          <div class="card">
+            <span class="badge badge-green">Appendix B</span>
+            <h3>Fastener Positional Tolerance</h3>
+            <div class="field">
+              <label for="fastCase">Fastener Formula Case</label>
+              <select id="fastCase">
+                <option value="floating">Floating Fastener: T = H − F</option>
+                <option value="fixed">Fixed Fastener: T = (H − F) / 2</option>
+              </select>
+            </div>
+            <div class="form-grid" style="grid-template-columns:1fr 1fr;">
+              <div class="field">
+                <label for="fastH">Hole MMC (H — smallest hole)</label>
+                <input id="fastH" type="number" step="0.01" value="6.60" />
+              </div>
+              <div class="field">
+                <label for="fastF">Fastener MMC (F — max bolt dia)</label>
+                <input id="fastF" type="number" step="0.01" value="6.00" />
+              </div>
+            </div>
+            <div class="result-box" id="fastResult"></div>
+            <div class="callout" style="font-size:0.84rem;">
+              For fixed fasteners with different tolerances on the threaded vs. clearance parts, the general formula is <span class="code-inline">H − F = T₁ + T₂</span>. Always consider adding a Projected Tolerance Zone <span class="code-inline">℗</span> on fixed fasteners.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GLOSSARY VIEW -->
+      <section class="view" id="view-glossary">
+        <div class="section-header">
+          <div>
+            <h2>Searchable GD&amp;T Glossary</h2>
+            <p>Core ASME Y14.5-2018 terminology explained in plain language.</p>
+          </div>
+        </div>
+        <input type="search" class="search-input" id="glossarySearch" placeholder="Search terms (e.g., MMC, DRF, UAME, Rule #1, Virtual Condition)..." />
+        <div class="grid-2" id="glossaryGrid"></div>
+      </section>
+
+      <!-- QUIZ VIEW -->
+      <section class="view" id="view-quiz">
+        <div class="section-header">
+          <div>
+            <h2>Practice Quiz</h2>
+            <p>Test your understanding of ASME Y14.5-2018 rules, symbols, datums, and calculations.</p>
+          </div>
+          <button class="btn-ghost" id="restartQuizBtn">Restart Quiz</button>
+        </div>
+
+        <div class="card" id="quizCard"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- LESSON MODAL -->
+  <div class="modal-backdrop" id="lessonModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div class="lesson-meta" id="modalMeta"></div>
+          <h3 id="modalTitle" style="font-size:1.2rem;margin-top:0.15rem;"></h3>
+        </div>
+        <button class="btn-ghost" id="modalCloseBtn" aria-label="Close lesson">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot">
+        <button class="btn-ghost" id="modalToggleDoneBtn">Mark complete</button>
+        <button class="btn-primary" id="modalDoneCloseBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
