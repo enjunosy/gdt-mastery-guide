@@ -1,11 +1,11 @@
 (() => {
-  const STORAGE_KEY = "gdt_mastery_guide_v1";
-
-  const ROADMAP = [
+  const GUIDE_CATEGORIES = [
     {
-      phase: "Phase 1 • Weeks 1–3",
-      title: "Scope, Definitions & Fundamental Rules",
-      lessons: [
+      id: "foundations",
+      label: "Foundations & Rules",
+      title: "Foundations, Rules & Size Limits",
+      description: "Core drawing conventions, vocabulary, and the default rules behind every print.",
+      topics: [
         {
           id: "sec1",
           code: "Sec. 1",
@@ -29,7 +29,7 @@
             "If a conflict arises between ASME Y14.5 text and a figure or another cited standard, the <strong>text of ASME Y14.5 takes precedence</strong>.",
             "Keep surface finish (roughness/waviness) specifications coordinated with form tolerances."
           ],
-          tip: "Remember the rule: Words beat pictures — if a figure caption disagrees with the standard text, follow the text."
+          tip: "Words beat pictures — if a figure caption disagrees with the standard text, follow the text."
         },
         {
           id: "sec3",
@@ -48,7 +48,7 @@
           id: "sec4",
           code: "Sec. 4",
           title: "Fundamental Rules & Dimensioning Practices",
-          summary: "Rule #1 basics, perfection at MMC, and clean drawing intent.",
+          summary: "Complete definition, the 90° rule, and 20 °C free-state defaults.",
           points: [
             "Every dimension shall have a tolerance, except dimensions specifically identified as reference, maximum, minimum, or stock (commercial stock sizes).",
             "Dimensioning and tolerancing must completely define every feature — no missing dimensions or implied geometry from scaling the print.",
@@ -56,13 +56,7 @@
             "All dimensions and tolerances apply at <strong>20 °C (68 °F)</strong> and in the <strong>free state</strong> (unrestrained) unless otherwise specified."
           ],
           tip: "Never measure a CAD print with a ruler to 'figure out' a missing dimension — missing dimensions must be defined on the drawing."
-        }
-      ]
-    },
-    {
-      phase: "Phase 2 • Weeks 4–6",
-      title: "Limits, Modifiers, Symbology & Datums",
-      lessons: [
+        },
         {
           id: "sec5",
           code: "Sec. 5",
@@ -75,7 +69,15 @@
             "<strong>Screw Threads & Gears:</strong> Tolerances apply to the <em>pitch diameter</em> (pitch cylinder) by default unless MD (major diameter) or LD (minor diameter) is specified."
           ],
           tip: "In Y14.5-2018, the circled-S (Ⓢ) RFS symbol is no longer used — leaving off Ⓜ or Ⓛ already means RFS."
-        },
+        }
+      ]
+    },
+    {
+      id: "symbology",
+      label: "Symbols & Frames",
+      title: "Symbology & Reading Feature Control Frames",
+      description: "How to decode every box, zone shape, and modifier on a print.",
+      topics: [
         {
           id: "sec6",
           code: "Sec. 6",
@@ -86,8 +88,16 @@
             "A diameter symbol <strong>⌀</strong> before the tolerance creates a cylindrical tolerance zone; no symbol typically creates two parallel planes (or lines).",
             "Tabulated tolerances and 'ALL AROUND' / 'ALL OVER' profile indicators keep drawings readable when multiple features share the same control."
           ],
-          tip: "Use the FCF Builder tab in this app to practice reading frames out loud until it becomes second nature."
-        },
+          tip: "Use the FCF Builder tab to practice reading frames out loud until it becomes second nature."
+        }
+      ]
+    },
+    {
+      id: "datums",
+      label: "Datums & DRFs",
+      title: "Datums & Reference Frames",
+      description: "Locking 6 degrees of freedom, datum precedence, and material boundary modifiers.",
+      topics: [
         {
           id: "sec7a",
           code: "Sec. 7.1–7.6",
@@ -112,14 +122,16 @@
             "<strong>Simultaneous Requirements:</strong> Multiple FCFs sharing the exact same DRF (same letters, order, and modifiers) are inspected simultaneously as one pattern unless labeled <span class='code-inline'>SEP REQT</span>.",
             "<strong>Datum Targets:</strong> Points, lines, or small areas used to establish datums on warped, cast, forged, or flexible parts."
           ],
-          tip: "Remember the difference: Ⓜ on a <em>tolerance</em> gives <strong>bonus tolerance</strong>; Ⓜ on a <em>datum</em> gives <strong>datum shift</strong>."
+          tip: "Key distinction: Ⓜ on a <em>tolerance</em> gives <strong>bonus tolerance</strong>; Ⓜ on a <em>datum</em> gives <strong>datum shift</strong>."
         }
       ]
     },
     {
-      phase: "Phase 3 • Weeks 7–9",
-      title: "Form, Orientation & Position Tolerances",
-      lessons: [
+      id: "controls",
+      label: "Geometric Controls",
+      title: "Geometric Tolerances (Form, Orientation, Position, Profile & Runout)",
+      description: "Plain-language breakdowns of all five tolerance families in ASME Y14.5-2018.",
+      topics: [
         {
           id: "sec8",
           code: "Sec. 8",
@@ -157,7 +169,7 @@
             "When specified at Ⓜ (MMC), as a hole grows larger than MMC, the extra size becomes <strong>bonus tolerance</strong> added directly to the position tolerance.",
             "<strong>Floating fastener:</strong> T = H − F. <strong>Fixed fastener:</strong> T = (H − F) / 2."
           ],
-          tip: "Always check Virtual Condition (VC) for mating clearance: Internal at MMC: VC = MMC − Geo Tol. External at MMC: VC = MMC + Geo Tol."
+          tip: "Check Virtual Condition (VC) for mating clearance: Internal at MMC: VC = MMC − Geo Tol. External at MMC: VC = MMC + Geo Tol."
         },
         {
           id: "sec10b",
@@ -170,13 +182,7 @@
             "ASME Y14.5-2018 <strong>removed Concentricity and Symmetry</strong>; use Position (⌖), Profile (⌓), or Runout (↗ / ⌰) instead."
           ],
           tip: "If the lower row of a composite FCF has a datum listed, that datum only controls <em>orientation</em> (not translation)."
-        }
-      ]
-    },
-    {
-      phase: "Phase 4 • Weeks 10–12",
-      title: "Profile, Runout & Appendices",
-      lessons: [
+        },
         {
           id: "sec11a",
           code: "Sec. 11.1–11.5",
@@ -200,7 +206,7 @@
             "<strong>Dynamic Profile (Δ):</strong> Introduced in Y14.5-2018 — allows the true profile boundary to expand or contract uniformly (size varies) while holding shape tightly.",
             "Combine Profile of a Surface (overall) with a tighter Profile of a Line refinement when cross-section smoothness matters."
           ],
-          tip: "Think of Dynamic Profile like a rubber band version of Profile — great for seals, airfoils, and castings where shape matters more than exact wall offset."
+          tip: "Think of Dynamic Profile like a rubber-band version of Profile — great for seals, airfoils, and castings where shape matters more than exact wall offset."
         },
         {
           id: "sec12",
@@ -208,17 +214,25 @@
           title: "Circular & Total Runout",
           summary: "Dial-indicator controls for rotating shafts, bearings, and flanges.",
           points: [
-            "<strong>Circular Runout (↗):</strong> Controls individual circular cross-sections as the part rotates 360° about a datum axis (combining circularity + coaxially/wobble at that slice).",
+            "<strong>Circular Runout (↗):</strong> Controls individual circular cross-sections as the part rotates 360° about a datum axis (combining circularity + coaxiality/wobble at that slice).",
             "<strong>Total Runout (⌰):</strong> Controls the entire surface simultaneously as the indicator sweeps axially while rotating 360° (combining cylindricity + coaxiality, or flatness + perpendicularity on a face).",
             "Runout is always applied <strong>RFS</strong> — never with Ⓜ or Ⓛ modifiers."
           ],
           tip: "If a part spins on bearings, Runout is usually the easiest, most functional, and cheapest tolerance to inspect with a dial indicator."
-        },
+        }
+      ]
+    },
+    {
+      id: "appendices",
+      label: "Appendices & Changes",
+      title: "Standard Appendices & 2009 → 2018 Changes",
+      description: "Quick summary of what changed, standard fastener formulas, and symbol proportions.",
+      topics: [
         {
           id: "appx",
           code: "Appendices",
           title: "Key Changes (2009→2018) & Formulas",
-          summary: "Appendix I & A–D highlights for exams and workplace reviews.",
+          summary: "Appendix I & A–D highlights for workplace drawing reviews.",
           points: [
             "<strong>Removed in 2018:</strong> Concentricity (◎) and Symmetry (⌯) were removed; Position, Profile, or Runout replace them.",
             "<strong>Added in 2018:</strong> Dynamic Profile (Δ), 'FROM–TO' clarified, 'ALL OVER' symbol clarified, and datum reference frame customization updated.",
@@ -342,30 +356,11 @@
     }
   ];
 
-  // State
-  let state = loadState();
-  let activeLessonId = null;
+  // Quiz session state
   let quizIndex = 0;
   let quizScore = 0;
   let quizAnswered = false;
-
-  function loadState() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) return JSON.parse(raw);
-    } catch (_) {}
-    return { completed: {}, bestQuiz: null };
-  }
-
-  function saveState() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (_) {}
-  }
-
-  function allLessons() {
-    return ROADMAP.flatMap(p => p.lessons);
-  }
+  let activeCategory = "all";
 
   // Navigation
   const sidebar = document.getElementById("sidebar");
@@ -383,73 +378,63 @@
     });
   });
 
-  document.getElementById("resetProgressBtn").addEventListener("click", () => {
-    if (!confirm("Reset all completed lessons and saved quiz score?")) return;
-    state = { completed: {}, bestQuiz: null };
-    saveState();
-    renderRoadmap();
-    updateStats();
-  });
-
-  // Stats
-  function updateStats() {
-    const lessons = allLessons();
-    const done = lessons.filter(l => state.completed[l.id]).length;
-    const pct = Math.round((done / lessons.length) * 100);
-    document.getElementById("topProgressText").textContent = `${pct}%`;
-    document.getElementById("topProgressBar").style.width = `${pct}%`;
-    document.getElementById("statCompleted").textContent = `${done} / ${lessons.length}`;
-    document.getElementById("statQuizBest").textContent = state.bestQuiz !== null ? `${state.bestQuiz}/${QUIZ.length}` : "—";
+  // Topic Filters & Guide rendering
+  function renderTopicFilters() {
+    const row = document.getElementById("topicFilters");
+    const total = GUIDE_CATEGORIES.reduce((n, c) => n + c.topics.length, 0);
+    row.innerHTML = [
+      `<button type="button" class="pill-btn ${activeCategory === "all" ? "active" : ""}" data-topic="all">All Topics (${total})</button>`,
+      ...GUIDE_CATEGORIES.map(c =>
+        `<button type="button" class="pill-btn ${activeCategory === c.id ? "active" : ""}" data-topic="${c.id}">${c.label} (${c.topics.length})</button>`
+      )
+    ].join("");
   }
 
-  // Roadmap
-  function renderRoadmap() {
-    const container = document.getElementById("roadmapContainer");
-    container.innerHTML = "";
-    ROADMAP.forEach(group => {
-      const doneCount = group.lessons.filter(l => state.completed[l.id]).length;
-      const pct = Math.round((doneCount / group.lessons.length) * 100);
+  document.getElementById("topicFilters").addEventListener("click", e => {
+    const btn = e.target.closest(".pill-btn");
+    if (!btn) return;
+    activeCategory = btn.dataset.topic;
+    renderTopicFilters();
+    renderGuide();
+  });
 
+  function renderGuide() {
+    const container = document.getElementById("guideContainer");
+    container.innerHTML = "";
+    const list = activeCategory === "all"
+      ? GUIDE_CATEGORIES
+      : GUIDE_CATEGORIES.filter(c => c.id === activeCategory);
+
+    list.forEach(group => {
       const card = document.createElement("div");
       card.className = "phase-card";
       card.innerHTML = `
         <div class="phase-head">
           <div>
-            <div class="phase-tag">${group.phase}</div>
+            <div class="category-badge">${group.label}</div>
             <div class="phase-title">${group.title}</div>
+            <div style="font-size:0.84rem;color:var(--text-muted);margin-top:0.15rem;">${group.description}</div>
           </div>
-          <div class="phase-progress">
-            <span>${doneCount}/${group.lessons.length} (${pct}%)</span>
-            <div class="bar"><div class="bar-fill" style="width:${pct}%"></div></div>
-          </div>
+          <span class="topic-count">${group.topics.length} ${group.topics.length === 1 ? "section" : "sections"}</span>
         </div>
         <div class="lesson-list"></div>
       `;
 
-      const list = card.querySelector(".lesson-list");
-      group.lessons.forEach(lesson => {
-        const isDone = !!state.completed[lesson.id];
+      const topicList = card.querySelector(".lesson-list");
+      group.topics.forEach(topic => {
         const row = document.createElement("div");
-        row.className = `lesson-row ${isDone ? "done" : ""}`;
+        row.className = "topic-row";
         row.innerHTML = `
-          <input type="checkbox" class="lesson-check" ${isDone ? "checked" : ""} aria-label="Mark ${lesson.title} complete" />
           <button type="button" class="lesson-open">
-            <span class="lesson-meta">${lesson.code}</span>
-            <span class="lesson-name">${lesson.title}</span>
-            <span class="lesson-summary">${lesson.summary}</span>
+            <span class="lesson-meta">${topic.code}</span>
+            <span class="lesson-name">${topic.title}</span>
+            <span class="lesson-summary">${topic.summary}</span>
           </button>
-          <button type="button" class="open-chip">Read lesson →</button>
+          <button type="button" class="open-chip">Read guide →</button>
         `;
-
-        row.querySelector(".lesson-check").addEventListener("change", e => {
-          state.completed[lesson.id] = e.target.checked;
-          saveState();
-          renderRoadmap();
-          updateStats();
-        });
-        row.querySelector(".lesson-open").addEventListener("click", () => openLesson(lesson));
-        row.querySelector(".open-chip").addEventListener("click", () => openLesson(lesson));
-        list.appendChild(row);
+        row.querySelector(".lesson-open").addEventListener("click", () => openTopic(topic, group.label));
+        row.querySelector(".open-chip").addEventListener("click", () => openTopic(topic, group.label));
+        topicList.appendChild(row);
       });
 
       container.appendChild(card);
@@ -458,41 +443,28 @@
 
   // Modal
   const modalBackdrop = document.getElementById("lessonModal");
-  const modalToggleDoneBtn = document.getElementById("modalToggleDoneBtn");
 
-  function openLesson(lesson) {
-    activeLessonId = lesson.id;
-    document.getElementById("modalMeta").textContent = lesson.code;
-    document.getElementById("modalTitle").textContent = lesson.title;
+  function openTopic(topic, categoryLabel) {
+    document.getElementById("modalMeta").textContent = `${categoryLabel} • ${topic.code}`;
+    document.getElementById("modalTitle").textContent = topic.title;
     document.getElementById("modalBody").innerHTML = `
       <div>
-        <h4>Key Takeaways</h4>
-        <ul>${lesson.points.map(p => `<li>${p}</li>`).join("")}</ul>
+        <h4>Clear Breakdown</h4>
+        <ul>${topic.points.map(p => `<li>${p}</li>`).join("")}</ul>
       </div>
-      <div class="callout"><strong>Study Tip:</strong> ${lesson.tip}</div>
+      <div class="callout"><strong>Practical Tip:</strong> ${topic.tip}</div>
     `;
-    modalToggleDoneBtn.textContent = state.completed[lesson.id] ? "Completed ✓ (Undo)" : "Mark complete";
     modalBackdrop.classList.add("open");
   }
 
   function closeModal() {
     modalBackdrop.classList.remove("open");
-    activeLessonId = null;
   }
 
   document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
   document.getElementById("modalDoneCloseBtn").addEventListener("click", closeModal);
   modalBackdrop.addEventListener("click", e => {
     if (e.target === modalBackdrop) closeModal();
-  });
-
-  modalToggleDoneBtn.addEventListener("click", () => {
-    if (!activeLessonId) return;
-    state.completed[activeLessonId] = !state.completed[activeLessonId];
-    saveState();
-    modalToggleDoneBtn.textContent = state.completed[activeLessonId] ? "Completed ✓ (Undo)" : "Mark complete";
-    renderRoadmap();
-    updateStats();
   });
 
   // Symbols
@@ -667,16 +639,11 @@
   function renderQuiz() {
     const card = document.getElementById("quizCard");
     if (quizIndex >= QUIZ.length) {
-      if (state.bestQuiz === null || quizScore > state.bestQuiz) {
-        state.bestQuiz = quizScore;
-        saveState();
-        updateStats();
-      }
       const pct = Math.round((quizScore / QUIZ.length) * 100);
       card.innerHTML = `
-        <span class="badge badge-green">Quiz Complete</span>
+        <span class="badge badge-green">Complete</span>
         <h3 style="font-size:1.35rem;margin-top:0.25rem;">You scored ${quizScore} / ${QUIZ.length} (${pct}%)</h3>
-        <p style="color:var(--text-muted);">${pct >= 80 ? "Strong grasp of ASME Y14.5-2018! Try reviewing any missed lessons in the Roadmap." : "Good practice run — review the explanations and lessons, then try again."}</p>
+        <p style="color:var(--text-muted);">${pct >= 80 ? "Strong grasp of ASME Y14.5-2018! Feel free to look up any section in the Guide." : "Good run — check the relevant topic cards in the Guide and try again whenever you want."}</p>
         <div><button class="btn-primary" id="quizPlayAgainBtn">Try Again</button></div>
       `;
       document.getElementById("quizPlayAgainBtn").addEventListener("click", restartQuiz);
@@ -738,7 +705,8 @@
   document.getElementById("restartQuizBtn").addEventListener("click", restartQuiz);
 
   // Init
-  renderRoadmap();
+  renderTopicFilters();
+  renderGuide();
   renderSymbols("all");
   renderModifiers();
   updateFCF();
@@ -746,5 +714,4 @@
   updateFastener();
   renderGlossary("");
   renderQuiz();
-  updateStats();
 })();
