@@ -53,6 +53,34 @@
         </div>
       </section>
 
+      <!-- DEDICATED SECTION CONTENT VIEW -->
+      <section class="view" id="view-section">
+        <div class="section-page-topbar">
+          <button type="button" class="back-btn" id="sectionBackTopBtn">
+            ← Back to 16 Guides <span class="kbd-hint">Backspace</span>
+          </button>
+          <span class="lesson-meta" id="sectionPageBreadcrumb"></span>
+        </div>
+
+        <div class="section-hero">
+          <span class="badge" id="sectionPageCode"></span>
+          <h2 id="sectionPageTitle"></h2>
+          <p id="sectionPageSummary"></p>
+        </div>
+
+        <div class="pillar-grid" id="sectionPillars"></div>
+
+        <div class="section-page-footer">
+          <button type="button" class="back-btn" id="sectionBackBottomBtn">
+            ← Back to 16 Guides <span class="kbd-hint">Backspace</span>
+          </button>
+          <div style="display:flex;gap:0.5rem;">
+            <button type="button" class="btn-ghost" id="sectionPrevBtn">← Previous</button>
+            <button type="button" class="btn-primary" id="sectionNextBtn">Next →</button>
+          </div>
+        </div>
+      </section>
+
       <!-- SYMBOLS VIEW -->
       <section class="view" id="view-symbols">
         <div class="section-header">
@@ -115,25 +143,27 @@
               <input id="fcfTol" type="text" value="0.25" />
             </div>
             <div class="field">
-              <label for="fcfMod">Tolerance Material Modifier</label>
+              <label for="fcfMod">Tolerance Material Condition Modifier</label>
               <select id="fcfMod">
-                <option value="">None (RFS default)</option>
+                <option value="">None (RFS — Regardless of Feature Size)</option>
                 <option value="M" selected>Ⓜ MMC (Maximum Material Condition)</option>
                 <option value="L">Ⓛ LMC (Least Material Condition)</option>
               </select>
             </div>
             <div class="field">
-              <label for="fcfExtra">Extra Modifier (Optional)</label>
+              <label for="fcfExtra">Additional Modifying Symbol (Optional)</label>
               <select id="fcfExtra">
                 <option value="">None</option>
                 <option value="P">℗ Projected Tolerance Zone</option>
                 <option value="T">Ⓣ Tangent Plane</option>
                 <option value="F">Ⓕ Free State</option>
                 <option value="U">Ⓤ Unequally Disposed Profile</option>
+                <option value="Δ">Δ Dynamic Profile Tolerance</option>
+                <option value="I">Ⓘ Independency</option>
               </select>
             </div>
             <div class="field">
-              <label for="fcfPrimary">Primary Datum</label>
+              <label for="fcfPrimary">Primary Datum Feature Reference</label>
               <select id="fcfPrimary">
                 <option value="">None (Form)</option>
                 <option value="A" selected>A</option>
@@ -142,11 +172,11 @@
               </select>
             </div>
             <div class="field">
-              <label for="fcfPrimaryMod">Primary Datum Modifier</label>
+              <label for="fcfPrimaryMod">Primary Datum Boundary Modifier</label>
               <select id="fcfPrimaryMod">
-                <option value="" selected>None (RMB)</option>
-                <option value="M">Ⓜ MMB</option>
-                <option value="L">Ⓛ LMB</option>
+                <option value="" selected>None (RMB — Regardless of Material Boundary)</option>
+                <option value="M">Ⓜ MMB (Maximum Material Boundary)</option>
+                <option value="L">Ⓛ LMB (Least Material Boundary)</option>
               </select>
             </div>
             <div class="field">
@@ -184,37 +214,37 @@
 
         <div class="grid-2">
           <div class="card">
-            <span class="badge">Rule #2 &amp; Boundaries</span>
-            <h3>Virtual Condition &amp; Bonus Tolerance</h3>
+            <span class="badge">Sec. 5.9, 5.13 &amp; 10.2</span>
+            <h3>Virtual Condition &amp; Additional Tolerance</h3>
             <div class="field">
-              <label for="vcType">Feature Type</label>
+              <label for="vcType">Feature of Size Type</label>
               <select id="vcType">
-                <option value="internal">Internal Feature of Size (Hole / Slot)</option>
-                <option value="external">External Feature of Size (Pin / Shaft)</option>
+                <option value="internal">Internal Feature of Size (e.g., Hole)</option>
+                <option value="external">External Feature of Size (e.g., Pin / Shaft)</option>
               </select>
             </div>
             <div class="field">
               <label for="vcMod">Material Condition Modifier</label>
               <select id="vcMod">
-                <option value="MMC">MMC (Ⓜ)</option>
-                <option value="LMC">LMC (Ⓛ)</option>
+                <option value="MMC">MMC (Ⓜ Maximum Material Condition)</option>
+                <option value="LMC">LMC (Ⓛ Least Material Condition)</option>
               </select>
             </div>
             <div class="form-grid" style="grid-template-columns:1fr 1fr;">
               <div class="field">
-                <label for="vcMin">Min Size Limit</label>
+                <label for="vcMin">Minimum Size Limit</label>
                 <input id="vcMin" type="number" step="0.01" value="9.80" />
               </div>
               <div class="field">
-                <label for="vcMax">Max Size Limit</label>
+                <label for="vcMax">Maximum Size Limit</label>
                 <input id="vcMax" type="number" step="0.01" value="10.20" />
               </div>
               <div class="field">
-                <label for="vcGeo">Geometric Tolerance</label>
+                <label for="vcGeo">Specified Geometric Tolerance</label>
                 <input id="vcGeo" type="number" step="0.01" value="0.25" />
               </div>
               <div class="field">
-                <label for="vcActual">Actual Mating Size</label>
+                <label for="vcActual">Actual Mating Size (AMS)</label>
                 <input id="vcActual" type="number" step="0.01" value="10.05" />
               </div>
             </div>
@@ -222,28 +252,28 @@
           </div>
 
           <div class="card">
-            <span class="badge badge-green">Appendix B</span>
-            <h3>Fastener Positional Tolerance</h3>
+            <span class="badge badge-green">Nonmandatory Appendix B</span>
+            <h3>Formulas for Positional Tolerancing</h3>
             <div class="field">
-              <label for="fastCase">Fastener Formula Case</label>
+              <label for="fastCase">Fastener Application Case</label>
               <select id="fastCase">
-                <option value="floating">Floating Fastener: T = H − F</option>
-                <option value="fixed">Fixed Fastener: T = (H − F) / 2</option>
+                <option value="floating">Floating Fastener Case: T = H − F</option>
+                <option value="fixed">Fixed Fastener Case: T = (H − F) / 2</option>
               </select>
             </div>
             <div class="form-grid" style="grid-template-columns:1fr 1fr;">
               <div class="field">
-                <label for="fastH">Hole MMC (H — smallest hole)</label>
+                <label for="fastH">H — Minimum Hole Diameter (MMC)</label>
                 <input id="fastH" type="number" step="0.01" value="6.60" />
               </div>
               <div class="field">
-                <label for="fastF">Fastener MMC (F — max bolt dia)</label>
+                <label for="fastF">F — Maximum Fastener Diameter (MMC)</label>
                 <input id="fastF" type="number" step="0.01" value="6.00" />
               </div>
             </div>
             <div class="result-box" id="fastResult"></div>
             <div class="callout" style="font-size:0.84rem;">
-              For fixed fasteners with different tolerances on the threaded vs. clearance parts, the general formula is <span class="code-inline">H − F = T₁ + T₂</span>. Always consider adding a Projected Tolerance Zone <span class="code-inline">℗</span> on fixed fasteners.
+              Per Nonmandatory Appendix B-3, when mating parts have unequal positional tolerances on fixed fasteners, <span class="code-inline">H − F = T₁ + T₂</span> applies, and projected tolerance zones <span class="code-inline">℗</span> should be evaluated for interference.
             </div>
           </div>
         </div>
@@ -253,33 +283,25 @@
       <section class="view" id="view-glossary">
         <div class="section-header">
           <div>
-            <h2>Searchable GD&amp;T Glossary</h2>
-            <p>Core ASME Y14.5-2018 terminology explained in plain language.</p>
+            <h2>ASME Y14.5-2018 Defined Terms Glossary</h2>
+            <p id="glossaryCountLabel">Official definitions from Section 3 and core standard rules, using manual terminology.</p>
           </div>
         </div>
-        <input type="search" class="search-input" id="glossarySearch" placeholder="Search terms (e.g., MMC, DRF, UAME, Rule #1, Virtual Condition)..." />
+        <div class="filter-row" id="glossaryFilters">
+          <button class="pill-btn active" data-gcat="all">All Terms</button>
+          <button class="pill-btn" data-gcat="Features & Size">Features &amp; Size</button>
+          <button class="pill-btn" data-gcat="Envelopes & Conditions">Envelopes &amp; Conditions</button>
+          <button class="pill-btn" data-gcat="Datums & Boundaries">Datums &amp; Boundaries</button>
+          <button class="pill-btn" data-gcat="Geometric Controls">Geometric Controls</button>
+          <button class="pill-btn" data-gcat="Dimensions & Rules">Dimensions &amp; Rules</button>
+        </div>
+        <input type="search" class="search-input" id="glossarySearch" placeholder="Search manual terms, symbols, or section numbers (e.g., 3.29, UAME, MMB, Rule #1)..." />
         <div class="grid-2" id="glossaryGrid"></div>
       </section>
     </main>
   </div>
 
-  <!-- TOPIC MODAL -->
-  <div class="modal-backdrop" id="lessonModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal">
-      <div class="modal-head">
-        <div>
-          <div class="lesson-meta" id="modalMeta"></div>
-          <h3 id="modalTitle" style="font-size:1.2rem;margin-top:0.15rem;"></h3>
-        </div>
-        <button class="btn-ghost" id="modalCloseBtn" aria-label="Close guide">✕</button>
-      </div>
-      <div class="modal-body" id="modalBody"></div>
-      <div class="modal-foot" style="justify-content:flex-end;">
-        <button class="btn-primary" id="modalDoneCloseBtn">Close</button>
-      </div>
-    </div>
-  </div>
-
+  <script src="data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
