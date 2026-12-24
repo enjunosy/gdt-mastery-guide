@@ -28,11 +28,9 @@
     <nav class="sidebar" id="sidebar" aria-label="Main sections">
       <button class="nav-btn active" data-view="guide">📚 Guide by Topic</button>
       <button class="nav-btn" data-view="symbols">📐 12 Symbols &amp; Modifiers</button>
-      <button class="nav-btn" data-view="examples">🧩 Examples &amp; Combos</button>
       <button class="nav-btn" data-view="fcf">🧱 FCF Builder</button>
       <button class="nav-btn" data-view="calculators">🧮 Calculators</button>
       <button class="nav-btn" data-view="glossary">📖 Glossary</button>
-      <button class="nav-btn" data-view="quiz">✅ Practice Quiz</button>
 
       <div class="sidebar-footer">
         <div>Based on ASME Y14.5-2018 (R2024). Organized by topic for quick lookup.</div>
@@ -47,23 +45,6 @@
           <p>
             The official ASME Y14.5-2018 standard is heavy and dense. This guide breaks every core section down by topic into plain language — click any card to read the full breakdown.
           </p>
-          <div class="stats-row">
-            <button type="button" class="stat-box" id="cardGoGuides">
-              <div class="stat-val">16 Guides</div>
-              <div class="stat-label">Sec. 1–12 &amp; Appendices</div>
-              <div class="stat-arrow">Browse all 16 →</div>
-            </button>
-            <button type="button" class="stat-box" id="cardGoSymbols">
-              <div class="stat-val">12 Symbols</div>
-              <div class="stat-label">Y14.5-2018 Active Set</div>
-              <div class="stat-arrow">View symbols &amp; meanings →</div>
-            </button>
-            <button type="button" class="stat-box" id="cardGoExamples">
-              <div class="stat-val">Examples</div>
-              <div class="stat-label">Symbol &amp; Rule Combinations</div>
-              <div class="stat-arrow">See real callouts →</div>
-            </button>
-          </div>
         </div>
 
         <div id="guideListAnchor" style="display:flex;flex-direction:column;gap:1rem;">
@@ -99,26 +80,6 @@
           </div>
         </div>
         <div class="grid-3" id="modifiersGrid"></div>
-      </section>
-
-      <!-- EXAMPLES & COMBINATIONS VIEW -->
-      <section class="view" id="view-examples">
-        <div class="section-header">
-          <div>
-            <h2>Examples: Symbol &amp; Rule Combinations</h2>
-            <p>See how real engineering drawings combine geometric symbols, modifiers, datums, and ASME Y14.5-2018 rules together.</p>
-          </div>
-        </div>
-
-        <div class="filter-row" id="exampleFilters">
-          <button class="pill-btn active" data-excat="all">All Examples</button>
-          <button class="pill-btn" data-excat="Position">Position &amp; Fasteners</button>
-          <button class="pill-btn" data-excat="Orientation">Form &amp; Orientation</button>
-          <button class="pill-btn" data-excat="Profile">Profile</button>
-          <button class="pill-btn" data-excat="Runout">Runout &amp; Rules</button>
-        </div>
-
-        <div class="grid-2" id="examplesGrid"></div>
       </section>
 
       <!-- FCF BUILDER VIEW -->
@@ -298,19 +259,6 @@
         </div>
         <input type="search" class="search-input" id="glossarySearch" placeholder="Search terms (e.g., MMC, DRF, UAME, Rule #1, Virtual Condition)..." />
         <div class="grid-2" id="glossaryGrid"></div>
-      </section>
-
-      <!-- QUIZ VIEW -->
-      <section class="view" id="view-quiz">
-        <div class="section-header">
-          <div>
-            <h2>Quick Knowledge Check</h2>
-            <p>Try a few scenario questions on ASME Y14.5-2018 rules, symbols, datums, and calculations.</p>
-          </div>
-          <button class="btn-ghost" id="restartQuizBtn">Restart Quiz</button>
-        </div>
-
-        <div class="card" id="quizCard"></div>
       </section>
     </main>
   </div>

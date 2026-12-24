@@ -356,10 +356,7 @@
     }
   ];
 
-  // Quiz session state
-  let quizIndex = 0;
-  let quizScore = 0;
-  let quizAnswered = false;
+  // Hero / active topic state
   let activeCategory = "all";
 
   // Navigation helper
@@ -378,18 +375,6 @@
   document.querySelectorAll(".nav-btn").forEach(btn => {
     btn.addEventListener("click", () => switchView(btn.dataset.view));
   });
-
-  // Hero quick-navigation cards
-  document.getElementById("cardGoGuides").addEventListener("click", () => {
-    activeCategory = "all";
-    renderTopicFilters();
-    renderGuide();
-    const anchor = document.getElementById("guideListAnchor");
-    if (anchor) anchor.scrollIntoView({ behavior: "smooth", block: "start" });
-  });
-
-  document.getElementById("cardGoSymbols").addEventListener("click", () => switchView("symbols"));
-  document.getElementById("cardGoExamples").addEventListener("click", () => switchView("examples"));
 
   // Topic Filters & Guide rendering
   function renderTopicFilters() {
@@ -520,97 +505,6 @@
     `).join("");
   }
 
-  // Examples & Combinations
-  const EXAMPLES = [
-    {
-      cat: "Position",
-      title: "Clearance Hole with Bonus & Datum Shift",
-      tags: ["Position ⌖", "MMC Ⓜ", "MMB Ⓜ", "Rule #2"],
-      fcf: `<div class="fcf-row-wrap"><div class="fcf-cell">⌖</div><div class="fcf-cell"><span>⌀0.5</span><span class="fcf-mod">M</span></div><div class="fcf-cell">A</div><div class="fcf-cell"><span>B</span><span class="fcf-mod">M</span></div><div class="fcf-cell">C</div></div>`,
-      meaning: "The hole axis must lie inside a ⌀0.5 cylindrical zone at MMC relative to A (primary), B at MMB (secondary), and C (tertiary).",
-      why: "Combines MMC on the hole (bonus tolerance as the hole gets bigger) with MMB on datum B (datum shift for easier assembly and cheaper manufacturing)."
-    },
-    {
-      cat: "Position",
-      title: "Threaded Hole + Projected Tolerance Zone",
-      tags: ["Position ⌖", "MMC Ⓜ", "Projected ℗", "Fixed Fastener"],
-      fcf: `<div class="fcf-row-wrap"><div class="fcf-cell">⌖</div><div class="fcf-cell"><span>⌀0.25</span><span class="fcf-mod">M</span><span class="fcf-mod">P</span><span>12</span></div><div class="fcf-cell">A</div><div class="fcf-cell">B</div><div class="fcf-cell">C</div></div>`,
-      meaning: "Extends the ⌀0.25 cylindrical tolerance zone 12 units ABOVE the part surface (where the mating plate sits) instead of just inside the tapped hole.",
-      why: "Prevents a tilted bolt from hitting the edge of the mating plate's clearance hole on fixed fastener assemblies."
-    },
-    {
-      cat: "Position",
-      title: "Composite Position (Pattern vs. Spacing)",
-      tags: ["Composite ⌖", "PLTZF / FRTZF", "Datums"],
-      fcf: `<div class="fcf-composite"><div class="fcf-sym-span">⌖</div><div class="fcf-stack"><div class="fcf-row-wrap"><div class="fcf-cell"><span>⌀0.8</span><span class="fcf-mod">M</span></div><div class="fcf-cell">A</div><div class="fcf-cell">B</div><div class="fcf-cell">C</div></div><div class="fcf-row-wrap composite-bottom"><div class="fcf-cell"><span>⌀0.2</span><span class="fcf-mod">M</span></div><div class="fcf-cell">A</div></div></div></div>`,
-      meaning: "Top row (PLTZF) locates the whole hole pattern loosely (⌀0.8) to A, B, C. Bottom row (FRTZF) keeps the holes tightly spaced to each other (⌀0.2) and perpendicular to A.",
-      why: "When a mating bracket only cares that its 4 bolts line up with each other, you don't pay extra to hold the entire group tight to the plate edges."
-    },
-    {
-      cat: "Orientation",
-      title: "Datum Plane: Flatness + Perpendicularity",
-      tags: ["Flatness ⏥", "Perpendicularity ⊥", "Tangent Plane Ⓣ"],
-      fcf: `<div class="fcf-stack" style="gap:0.45rem;"><div class="fcf-row-wrap"><div class="fcf-cell">⏥</div><div class="fcf-cell">0.05</div></div><div class="fcf-row-wrap"><div class="fcf-cell">⊥</div><div class="fcf-cell"><span>0.15</span><span class="fcf-mod">T</span></div><div class="fcf-cell">A</div></div></div>`,
-      meaning: "Refines surface flatness to 0.05 (no datum), while controlling the highest contacting plane of the mating face within 0.15 perpendicular to Datum A.",
-      why: "Typical setup for mounting flanges: Flatness controls rocking/sealing, and Tangent Plane (Ⓣ) prevents double-controlling surface valleys when checking tilt."
-    },
-    {
-      cat: "Orientation",
-      title: "Straightness Overriding Rule #1 (Pin/Bar)",
-      tags: ["Straightness ⎯", "MMC Ⓜ", "Overrides Rule #1"],
-      fcf: `<div class="fcf-row-wrap"><div class="fcf-cell">⎯</div><div class="fcf-cell"><span>⌀0.3</span><span class="fcf-mod">M</span></div></div>`,
-      meaning: "Controls the derived median line (center axis) of a shaft/bar. At MMC, the shaft is allowed to bow by ⌀0.3 — generating a Virtual Condition of MMC + 0.3.",
-      why: "Unlike surface straightness, adding ⌀ to straightness on a Feature of Size explicitly overrides Rule #1 so long raw bar stock can pass functional fit."
-    },
-    {
-      cat: "Profile",
-      title: "Unequally Disposed Profile (Adding Material)",
-      tags: ["Profile ⌓", "Unequally Disposed Ⓤ", "Datums"],
-      fcf: `<div class="fcf-row-wrap"><div class="fcf-cell">⌓</div><div class="fcf-cell"><span>0.6</span><span class="fcf-mod">U</span><span>0.2</span></div><div class="fcf-cell">A</div><div class="fcf-cell">B</div></div>`,
-      meaning: "Total profile zone is 0.6 wide relative to A & B: at most +0.2 is allowed OUTSIDE (adding material) the true profile, and −0.4 INSIDE (removing material).",
-      why: "Useful on molded/machined housings when extra outer material would cause interference, while slight thinning inside is acceptable."
-    },
-    {
-      cat: "Profile",
-      title: "Dynamic Profile + Shape Refinement",
-      tags: ["Profile ⌓", "Dynamic Δ", "Composite"],
-      fcf: `<div class="fcf-composite"><div class="fcf-sym-span">⌓</div><div class="fcf-stack"><div class="fcf-row-wrap"><div class="fcf-cell">0.8</div><div class="fcf-cell">A</div><div class="fcf-cell">B</div><div class="fcf-cell">C</div></div><div class="fcf-row-wrap composite-bottom"><div class="fcf-cell"><span>0.15</span><span class="fcf-mod">Δ</span></div><div class="fcf-cell">A</div></div></div></div>`,
-      meaning: "Top row locates the entire contour within 0.8 to A, B, C. Bottom row lets the profile expand/shrink uniformly while holding shape within 0.15 (oriented to A).",
-      why: "Introduced in ASME Y14.5-2018 — ideal for seals, cams, and castings where smooth shape matters more than exact wall offset."
-    },
-    {
-      cat: "Runout",
-      title: "Total Runout on Rotating Shaft (RFS)",
-      tags: ["Total Runout ⌰", "Common Datum A-B", "Rule #2 (RFS)"],
-      fcf: `<div class="fcf-row-wrap"><div class="fcf-cell">⌰</div><div class="fcf-cell">0.04</div><div class="fcf-cell">A−B</div></div>`,
-      meaning: "While rotating 360° about the combined axis formed by bearing journals A and B, the entire cylindrical surface cannot vary by more than 0.04 on a dial indicator.",
-      why: "Simultaneously controls cylindricity and coaxiality in one easy shop-floor check. Runout is always RFS — never add Ⓜ or Ⓛ."
-    }
-  ];
-
-  function renderExamples(cat = "all") {
-    const grid = document.getElementById("examplesGrid");
-    const items = cat === "all" ? EXAMPLES : EXAMPLES.filter(ex => ex.cat === cat);
-    grid.innerHTML = items.map(ex => `
-      <div class="card">
-        <div class="example-tags">
-          ${ex.tags.map(t => `<span class="badge">${t}</span>`).join("")}
-        </div>
-        <h3>${ex.title}</h3>
-        <div class="example-stage">${ex.fcf}</div>
-        <p style="font-size:0.88rem;color:var(--text);"><strong>How to read it:</strong> ${ex.meaning}</p>
-        <p style="font-size:0.84rem;color:var(--text-muted);"><strong>Why use this combo:</strong> ${ex.why}</p>
-      </div>
-    `).join("");
-  }
-
-  document.getElementById("exampleFilters").addEventListener("click", e => {
-    const btn = e.target.closest(".pill-btn");
-    if (!btn) return;
-    document.querySelectorAll("#exampleFilters .pill-btn").forEach(b => b.classList.toggle("active", b === btn));
-    renderExamples(btn.dataset.excat);
-  });
-
   // FCF Builder
   const fcfSymSelect = document.getElementById("fcfSym");
   SYMBOLS.forEach(s => {
@@ -739,84 +633,13 @@
 
   document.getElementById("glossarySearch").addEventListener("input", e => renderGlossary(e.target.value));
 
-  // Quiz
-  function renderQuiz() {
-    const card = document.getElementById("quizCard");
-    if (quizIndex >= QUIZ.length) {
-      const pct = Math.round((quizScore / QUIZ.length) * 100);
-      card.innerHTML = `
-        <span class="badge badge-green">Complete</span>
-        <h3 style="font-size:1.35rem;margin-top:0.25rem;">You scored ${quizScore} / ${QUIZ.length} (${pct}%)</h3>
-        <p style="color:var(--text-muted);">${pct >= 80 ? "Strong grasp of ASME Y14.5-2018! Feel free to look up any section in the Guide." : "Good run — check the relevant topic cards in the Guide and try again whenever you want."}</p>
-        <div><button class="btn-primary" id="quizPlayAgainBtn">Try Again</button></div>
-      `;
-      document.getElementById("quizPlayAgainBtn").addEventListener("click", restartQuiz);
-      return;
-    }
-
-    const q = QUIZ[quizIndex];
-    quizAnswered = false;
-    card.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.85rem;color:var(--text-muted);">
-        <span>Question ${quizIndex + 1} of ${QUIZ.length}</span>
-        <span>Score: <strong>${quizScore}</strong></span>
-      </div>
-      <h3 style="font-size:1.1rem;margin-top:0.35rem;">${q.q}</h3>
-      <div class="quiz-options">
-        ${q.options.map((o, idx) => `<button type="button" class="quiz-opt" data-idx="${idx}">${o}</button>`).join("")}
-      </div>
-      <div id="quizFeedback" style="margin-top:0.5rem;"></div>
-    `;
-
-    card.querySelectorAll(".quiz-opt").forEach(btn => {
-      btn.addEventListener("click", () => {
-        if (quizAnswered) return;
-        quizAnswered = true;
-        const chosen = Number(btn.dataset.idx);
-        const correct = chosen === q.ans;
-        if (correct) quizScore++;
-
-        card.querySelectorAll(".quiz-opt").forEach(b => {
-          b.disabled = true;
-          const idx = Number(b.dataset.idx);
-          if (idx === q.ans) b.classList.add("correct");
-          else if (idx === chosen && !correct) b.classList.add("wrong");
-        });
-
-        const fb = document.getElementById("quizFeedback");
-        fb.innerHTML = `
-          <div class="callout ${correct ? "callout-blue" : ""}">
-            <strong>${correct ? "Correct!" : "Not quite."}</strong> ${q.exp}
-          </div>
-          <div style="margin-top:0.75rem;">
-            <button type="button" class="btn-primary" id="quizNextBtn">${quizIndex + 1 < QUIZ.length ? "Next Question →" : "See Results"}</button>
-          </div>
-        `;
-        document.getElementById("quizNextBtn").addEventListener("click", () => {
-          quizIndex++;
-          renderQuiz();
-        });
-      });
-    });
-  }
-
-  function restartQuiz() {
-    quizIndex = 0;
-    quizScore = 0;
-    renderQuiz();
-  }
-
-  document.getElementById("restartQuizBtn").addEventListener("click", restartQuiz);
-
   // Init
   renderTopicFilters();
   renderGuide();
   renderSymbols("all");
   renderModifiers();
-  renderExamples("all");
   updateFCF();
   updateVC();
   updateFastener();
   renderGlossary("");
-  renderQuiz();
 })();
